@@ -21,11 +21,53 @@
 const baseDeDonnees = [];
 
 function signUp(nom, email, password, confirmPassword) {
-	
+	 const userExist = baseDeDonnees.find(u => u.email === email);
+  if (userExist) {
+    return "Erreur: cet email existe déjà";
+  }
+
+  // Vérifie si les mots de passe sont corrects
+  if (password !== confirmPassword) {
+    return "Erreur: les mots de passe ne correspondent pas";
+  }
+
+  // Création d'un nouvel utilisateur
+  const nouvelUtilisateur = {
+    id: baseDeDonnees.length + 1,
+    nom: nom,
+    email: email,
+    password: password,
+    estConnecte: false,
+    estBloque: false
+  };
+
+  // j'ajoute un utilisateur à la base
+  baseDeDonnees.push(nouvelUtilisateur);
+
+  return nouvelUtilisateur;
 }
 
-function login() {
-	
+function login(email, password) {
+	const user = baseDeDonnees.find(u => u.email === email);
+
+  // Si l'utilisateur n'existe pas
+  if (!user) {
+    return "Erreur: utilisateur non trouvé";
+  }
+
+  // Si le mot de passe est incorrect
+  if (user.password !== password) {
+    return "Erreur: mot de passe incorrect";
+  }
+
+  // Si l'utilisateur est bloqué
+  if (user.estBloque) {
+    return "Erreur: utilisateur bloqué";
+  }
+
+  // Connexion réussie
+  user.estConnecte = true;
+  return user;
 }
 
 module.exports = { baseDeDonnees, signUp, login };
